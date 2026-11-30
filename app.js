@@ -20,7 +20,9 @@
     .map((a) => {
       const live = !!a.url;
       const tag = live ? "a" : "div";
-      const attrs = live ? ` href="${esc(a.url)}" target="_blank" rel="noopener"` : "";
+      // pages on this site open in the same tab; other sites open in a new one
+      const own = /^https:\/\/onesectolive\.com\//.test(a.url) || a.url.startsWith("/");
+      const attrs = live ? ` href="${esc(a.url)}"${own ? "" : ' target="_blank" rel="noopener"'}` : "";
       return `
       <${tag} class="app reveal${live ? "" : " soon"}"${attrs}>
         <span class="app-icon" style="--c:${esc(a.color || "#dbe7ff")}">
@@ -32,11 +34,10 @@
           ${a.text ? `<span>${esc(a.text)}</span>` : ""}
           ${a.features?.length ? `<span class="feats">${a.features.map((f) => `<span class="feat">${esc(f)}</span>`).join("")}</span>` : ""}
         </span>
-        <span class="app-get">${live ? `${esc(a.platform)} <span aria-hidden="true">↗</span>` : "Coming soon"}</span>
+        <span class="app-get">${live ? `${esc(a.platform)} <span aria-hidden="true">${own ? "→" : "↗"}</span>` : "Coming soon"}</span>
       </${tag}>`;
     })
     .join("");
-  if (S.playStore) $("#play-link").href = S.playStore;
 
   /* Videos — play right here */
   $("#videos-intro").textContent = S.videosIntro;

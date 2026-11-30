@@ -24,7 +24,8 @@ window.SITE = {
   playStore: "https://play.google.com/store/apps/developer?id=onesectolive",
 
   // icon: an emoji or a path like "assets/my-app.png"
-  // url: leave as "" to show the app as "Coming soon"
+  // url: the app's own page on onesectolive.com (it explains the app, then links to Google Play).
+  //      Leave as "" to show the app as "Coming soon".
   // status: optional small label next to the name, e.g. "In testing"
   // hook: the one big promise people get instantly (shown first, darker)
   // features: 3–4 short tags for what makes it different (2–5 words each)
@@ -33,8 +34,8 @@ window.SITE = {
       name: "Dial Deck",
       hook: "Call, WhatsApp or text anyone, without opening an app.",
       features: ["Home-screen widget", "Call-back reminders", "21 widget themes", "No internet, fully private"],
-      platform: "Google Play",
-      url: "https://play.google.com/store/apps/details?id=com.himavarshan.dialdeck",
+      platform: "See the app",
+      url: "https://onesectolive.com/dialdeck/", // the app's own page explains it, then links to Google Play
       icon: "assets/dialdeck.png",
     },
     {
@@ -43,7 +44,7 @@ window.SITE = {
       features: ["Speak in Telugu, Hindi & more", "Search inside voice notes", "Works with any app", "No account"],
       status: "In testing",
       platform: "Join the test", // page explains how to become a tester
-      url: "https://onesectolive.com/linknotes/", // later: https://play.google.com/store/apps/details?id=com.onesectolive.linknotes
+      url: "https://onesectolive.com/linknotes/",
       icon: "assets/linknotes.png",
     },
     {
@@ -52,7 +53,7 @@ window.SITE = {
       features: ["Spots files over 100 MB", "30-day undo on delete", "Built-in photo viewer", "No ads, no internet"],
       status: "In testing",
       platform: "See the app", // change to "Join the test" once its page has tester sign-up
-      url: "https://onesectolive.com/pocketfiles/", // later: https://play.google.com/store/apps/details?id=com.onesectolive.pocketfiles
+      url: "https://onesectolive.com/pocketfiles/",
       icon: "assets/pocketfiles.png",
     },
     {
