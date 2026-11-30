@@ -26,17 +26,21 @@ window.SITE = {
   // icon: an emoji or a path like "assets/my-app.png"
   // url: leave as "" to show the app as "Coming soon"
   // status: optional small label next to the name, e.g. "In testing"
+  // hook: the one big promise people get instantly (shown first, darker)
+  // text: a short supporting line (keep it under ~8 words)
   apps: [
     {
       name: "Dial Deck",
-      text: "A simple phone app: big buttons, your favourites and a home-screen widget.",
+      hook: "Call anyone without opening an app.",
+      text: "Your people, right on your home screen.",
       platform: "Google Play",
       url: "https://play.google.com/store/apps/details?id=com.himavarshan.dialdeck",
       icon: "assets/dialdeck.png",
     },
     {
       name: "Link Notes",
-      text: "Save reels, videos and links with a voice note of what you felt or want to do.",
+      hook: "Never forget why you saved a reel.",
+      text: "Save it with a quick voice note.",
       status: "In testing",
       platform: "Join the test", // page explains how to become a tester
       url: "https://onesectolive.com/linknotes/", // later: https://play.google.com/store/apps/details?id=com.onesectolive.linknotes
@@ -44,7 +48,8 @@ window.SITE = {
     },
     {
       name: "Pocket Files",
-      text: "A calm file manager: browse, view photos, find anything and free up space.",
+      hook: "Find any file in seconds.",
+      text: "And free up space without fear.",
       status: "In testing",
       platform: "See the app", // change to "Join the test" once its page has tester sign-up
       url: "https://onesectolive.com/pocketfiles/", // later: https://play.google.com/store/apps/details?id=com.onesectolive.pocketfiles
@@ -52,7 +57,8 @@ window.SITE = {
     },
     {
       name: "Teleprompter Control",
-      text: "Run your script on an iPad and control it live from your phone. Free, in the browser.",
+      hook: "Record alone. Never touch your script.",
+      text: "Control it live from your phone.",
       platform: "Open on web",
       url: "https://teleprompter.onesectolive.com/",
       icon: "📜",

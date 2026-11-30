@@ -28,6 +28,7 @@
         </span>
         <span class="app-text">
           <strong>${esc(a.name)}${a.status ? ` <em class="app-status">${esc(a.status)}</em>` : ""}</strong>
+          ${a.hook ? `<span class="app-hook">${esc(a.hook)}</span>` : ""}
           <span>${esc(a.text)}</span>
         </span>
         <span class="app-get">${live ? `${esc(a.platform)} <span aria-hidden="true">↗</span>` : "Coming soon"}</span>
