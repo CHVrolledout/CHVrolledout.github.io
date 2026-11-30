@@ -27,12 +27,12 @@ window.SITE = {
   // url: leave as "" to show the app as "Coming soon"
   // status: optional small label next to the name, e.g. "In testing"
   // hook: the one big promise people get instantly (shown first, darker)
-  // text: a short supporting line (keep it under ~8 words)
+  // features: 3–4 short tags for what makes it different (2–5 words each)
   apps: [
     {
       name: "Dial Deck",
-      hook: "Call anyone without opening an app.",
-      text: "Your people, right on your home screen.",
+      hook: "Call, WhatsApp or text anyone, without opening an app.",
+      features: ["Home-screen widget", "Call-back reminders", "21 widget themes", "No internet, fully private"],
       platform: "Google Play",
       url: "https://play.google.com/store/apps/details?id=com.himavarshan.dialdeck",
       icon: "assets/dialdeck.png",
@@ -40,7 +40,7 @@ window.SITE = {
     {
       name: "Link Notes",
       hook: "Never forget why you saved a reel.",
-      text: "Save it with a quick voice note.",
+      features: ["Speak in Telugu, Hindi & more", "Search inside voice notes", "Works with any app", "No account"],
       status: "In testing",
       platform: "Join the test", // page explains how to become a tester
       url: "https://onesectolive.com/linknotes/", // later: https://play.google.com/store/apps/details?id=com.onesectolive.linknotes
@@ -49,7 +49,7 @@ window.SITE = {
     {
       name: "Pocket Files",
       hook: "Find any file in seconds.",
-      text: "And free up space without fear.",
+      features: ["Spots files over 100 MB", "30-day undo on delete", "Built-in photo viewer", "No ads, no internet"],
       status: "In testing",
       platform: "See the app", // change to "Join the test" once its page has tester sign-up
       url: "https://onesectolive.com/pocketfiles/", // later: https://play.google.com/store/apps/details?id=com.onesectolive.pocketfiles
@@ -58,7 +58,7 @@ window.SITE = {
     {
       name: "Teleprompter Control",
       hook: "Record alone. Never touch your script.",
-      text: "Control it live from your phone.",
+      features: ["Phone controls the iPad", "Live preview", "Nothing to install"],
       platform: "Open on web",
       url: "https://teleprompter.onesectolive.com/",
       icon: "📜",
