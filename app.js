@@ -7,7 +7,7 @@
   const isImg = (v) => /\.(png|jpe?g|svg|webp|gif)$/i.test(v || "");
 
   /* Hello */
-  $("#sig").textContent = S.name;
+  $("#sig").innerHTML = `<span class="sig-name">${esc(S.name)}</span><span class="sig-brand">${esc(S.brand)}</span>`;
   $("#first").textContent = S.firstName;
   $("#intro").innerHTML = S.intro.map((p) => `<p>${esc(p)}</p>`).join("");
   const ph = $("#photo");

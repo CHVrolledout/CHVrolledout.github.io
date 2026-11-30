@@ -9,6 +9,7 @@
 window.SITE = {
   name: "Hima Varshan",
   firstName: "Hima",
+  brand: "onesectolive", // shown small under your name at the top
   photo: "assets/profile.jpg",
   email: "support@onesectolive.com",
 
