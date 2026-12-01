@@ -52,7 +52,7 @@ window.SITE = {
       hook: "Find any file in seconds.",
       features: ["Spots files over 100 MB", "30-day undo on delete", "Built-in photo viewer", "No ads, no internet"],
       status: "In testing",
-      platform: "See the app", // change to "Join the test" once its page has tester sign-up
+      platform: "Join the test", // page explains how to become a tester
       url: "https://onesectolive.com/pocketfiles/",
       icon: "assets/pocketfiles.png",
     },
