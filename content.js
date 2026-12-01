@@ -53,7 +53,7 @@ window.SITE = {
       name: "Link Notes",
       type: "android",
       hook: "Never forget why you saved a reel.",
-      features: ["Speak in Telugu, Hindi & more", "Search inside voice notes", "Works with any app", "No account"],
+      features: ["Speak in Telugu, Hindi & more", "Search inside voice notes", "Also in your browser", "No account"],
       status: "In testing",
       platform: "Join the test", // page explains how to become a tester
       url: "https://onesectolive.com/linknotes/",
@@ -80,10 +80,10 @@ window.SITE = {
       color: "#dbe7ff",
     },
     {
-      name: "Link Notes for Chrome",
+      name: "Link Notes for your browser",
       type: "extension",
       hook: "Save any web page with a note of why.",
-      features: ["Syncs with the phone app", "Voice notes", "Alt+Shift+S to save", "No account"],
+      features: ["Chrome, Brave, Edge, Dia & more", "Firefox coming soon", "Syncs with the phone app", "No account"],
       platform: "Add to Chrome",
       url: "https://chromewebstore.google.com/detail/link-notes/gnkngbhdambgmppdcblfplngonnanmlf",
       icon: "assets/linknotes-chrome.png",
