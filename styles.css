@@ -138,8 +138,8 @@ h2 {
   font-size: 12px; font-weight: 600; color: var(--blue); background: var(--soft-2);
   padding: 2px 8px; border-radius: 999px;
 }
-.app-text .app-stats { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
-.app-text .app-stats b { color: var(--blue); font-weight: 600; }
+.app-text .app-stats { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--faint); white-space: nowrap; }
+.app-text .app-stats b { color: var(--muted); font-weight: 600; }
 .feats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .app-text .feat {
   font-size: 12.5px; font-weight: 500; line-height: 1; color: var(--text);

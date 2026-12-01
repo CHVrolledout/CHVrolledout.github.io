@@ -28,10 +28,9 @@
           ${isImg(a.icon) ? `<img src="${esc(a.icon)}" alt="" />` : esc(a.icon || a.name[0])}
         </span>
         <span class="app-text">
-          <strong>${esc(a.name)}${a.status ? ` <em class="app-status">${esc(a.status)}</em>` : ""}</strong>
+          <strong>${esc(a.name)}${a.stats ? `<span class="app-stats" data-stats="${esc(a.stats)}" hidden></span>` : ""}${a.status ? ` <em class="app-status">${esc(a.status)}</em>` : ""}</strong>
           ${a.hook ? `<span class="app-hook">${esc(a.hook)}</span>` : ""}
           ${a.text ? `<span>${esc(a.text)}</span>` : ""}
-          ${a.stats ? `<span class="app-stats" data-stats="${esc(a.stats)}" hidden></span>` : ""}
           ${a.features?.length ? `<span class="feats">${a.features.map((f) => `<span class="feat">${esc(f)}</span>`).join("")}</span>` : ""}
         </span>
         <span class="app-get">${live ? `${esc(a.platform)} <span aria-hidden="true">${own ? "→" : "↗"}</span>` : "Coming soon"}</span>
@@ -50,21 +49,15 @@
     })
     .join("");
 
-  // Downloads + release date, read from each app's play.json (kept fresh from Google Play)
+  // Download count, read from each app's play.json (kept fresh from Google Play)
   document.querySelectorAll(".app-stats[data-stats]").forEach(async (el) => {
     try {
       const r = await fetch(el.dataset.stats, { cache: "no-cache" });
       if (!r.ok) return;
       const d = await r.json();
-      const parts = [];
-      if (d.downloads) parts.push(`<b>${esc(d.downloads)}</b> downloads`);
-      if (d.released) {
-        const y = new Date(d.released);
-        const since = isNaN(y) ? d.released : y.toLocaleString("en", { month: "short", year: "numeric" });
-        parts.push(`Since ${esc(since)}`);
-      }
-      if (!parts.length) return;
-      el.innerHTML = parts.join('<span aria-hidden="true"> · </span>');
+      if (!d.downloads) return;
+      // quiet info, not a promotion: just the download count next to the name
+      el.innerHTML = `<span aria-hidden="true">·</span> <b>${esc(d.downloads)}</b> downloads`;
       el.hidden = false;
     } catch (_) { /* no stats yet: keep the line hidden */ }
   });
