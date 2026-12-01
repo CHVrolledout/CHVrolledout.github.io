@@ -25,9 +25,9 @@ window.SITE = {
 
   // The homepage shows apps in these groups, in this order. Each app's `type` picks its group.
   appGroups: [
-    { type: "android",   title: "Android apps" },
-    { type: "web",       title: "Web apps" },
-    { type: "extension", title: "Browser extensions" },
+    { type: "android",   title: "Android apps",       short: "Android" },
+    { type: "web",       title: "Web apps",           short: "Web" },
+    { type: "extension", title: "Browser extensions", short: "Extensions" },
   ],
 
   // type: "android" | "web" | "extension"

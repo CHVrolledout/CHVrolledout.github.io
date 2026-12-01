@@ -36,18 +36,48 @@
         <span class="app-get">${live ? `${esc(a.platform)} <span aria-hidden="true">${own ? "→" : "↗"}</span>` : "Coming soon"}</span>
       </${tag}>`;
   };
-  const groups = S.appGroups || [{ type: undefined, title: "" }];
-  $("#app-list").innerHTML = groups
-    .map((g) => {
-      const list = S.apps.filter((a) => (g.type ? a.type === g.type : true));
-      if (!list.length) return "";
-      return `
-      <div class="app-group">
-        ${g.title ? `<h3 class="group-title reveal">${esc(g.title)} <span>${list.length}</span></h3>` : ""}
-        <div class="apps">${list.map(appCard).join("")}</div>
-      </div>`;
-    })
-    .join("");
+  const groups = (S.appGroups || []).filter((g) => S.apps.some((a) => a.type === g.type));
+  if (groups.length > 1) {
+    // Tabs: one group visible at a time, so people switch instead of scrolling
+    $("#app-list").innerHTML = `
+      <div class="tabs reveal" role="tablist" aria-label="Kinds of apps">
+        ${groups
+          .map(
+            (g, i) => `<button role="tab" id="tab-${g.type}" aria-controls="panel-${g.type}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">
+              <em class="t-long">${esc(g.title)}</em><em class="t-short">${esc(g.short || g.title)}</em>
+              <span>${S.apps.filter((a) => a.type === g.type).length}</span></button>`
+          )
+          .join("")}
+      </div>
+      ${groups
+        .map(
+          (g, i) => `<div class="apps tab-panel" role="tabpanel" id="panel-${g.type}" aria-labelledby="tab-${g.type}"${i === 0 ? "" : " hidden"}>
+            ${S.apps.filter((a) => a.type === g.type).map(appCard).join("")}
+          </div>`
+        )
+        .join("")}`;
+    const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+    const select = (t, focus) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute("aria-selected", on);
+        x.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(x.getAttribute("aria-controls"));
+        panel.hidden = !on;
+        if (on) panel.querySelectorAll(".reveal").forEach((r) => r.classList.add("in"));
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+  } else {
+    $("#app-list").innerHTML = `<div class="apps">${S.apps.map(appCard).join("")}</div>`;
+  }
 
   // Download count, read from each app's play.json (kept fresh from Google Play)
   document.querySelectorAll(".app-stats[data-stats]").forEach(async (el) => {

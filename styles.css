@@ -129,15 +129,28 @@ h2 {
 .app-text { display: flex; flex-direction: column; min-width: 0; }
 .app-text strong { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .app-text span { color: var(--muted); font-size: 15.5px; }
-.app-groups { display: grid; gap: 36px; }
-.group-title {
-  display: flex; align-items: center; gap: 8px; margin: 0 0 14px;
-  font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--text);
+.tabs {
+  display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 18px; max-width: 100%; overflow-x: auto;
+  border-radius: 999px; background: var(--soft); border: 1px solid var(--line);
+  scrollbar-width: none;
 }
-.group-title span {
-  font-size: 12px; font-weight: 600; color: var(--blue); background: var(--soft-2);
-  padding: 2px 8px; border-radius: 999px;
+.tabs::-webkit-scrollbar { display: none; }
+.tabs [role="tab"] {
+  cursor: pointer; white-space: nowrap; border: 0; background: transparent;
+  padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--muted);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
 }
+.tabs [role="tab"]:hover { color: var(--text); }
+.tabs [role="tab"] span {
+  margin-left: 4px; font-size: 12px; font-weight: 600; color: var(--faint);
+}
+.tabs [role="tab"][aria-selected="true"] {
+  background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(15, 27, 51, 0.08), 0 0 0 1px var(--line);
+}
+.tabs [role="tab"][aria-selected="true"] span { color: var(--blue); }
+.tab-panel[hidden] { display: none; }
+.tabs em { font-style: normal; }
+.tabs .t-short { display: none; }
 .app-text .app-stats { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--faint); white-space: nowrap; }
 .app-text .app-stats b { color: var(--muted); font-weight: 600; }
 .feats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -266,4 +279,8 @@ h2 {
   .tall .play { width: 38px; height: 38px; }
   .reach { border-radius: 22px; }
   .send-row .btn { width: 100%; }
+  .tabs { display: flex; width: 100%; }
+  .tabs [role="tab"] { flex: 1; padding: 9px 8px; }
+  .tabs .t-long { display: none; }
+  .tabs .t-short { display: inline; }
 }
