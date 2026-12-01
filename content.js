@@ -62,8 +62,8 @@ window.SITE = {
     {
       name: "Pocket Files",
       type: "android",
-      hook: "Find any file in seconds.",
-      features: ["Spots files over 100 MB", "30-day undo on delete", "Built-in photo viewer", "No ads, no internet"],
+      hook: "Never run out of space.",
+      features: ["Swipe to delete or keep", "Finds what's filling your phone", "30-day undo", "No ads, no internet"],
       status: "In testing",
       platform: "Join the test", // page explains how to become a tester
       url: "https://onesectolive.com/pocketfiles/",
