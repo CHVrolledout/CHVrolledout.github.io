@@ -49,24 +49,48 @@
           )
           .join("")}
       </div>
+      <div class="tab-stage">
       ${groups
         .map(
-          (g, i) => `<div class="apps tab-panel" role="tabpanel" id="panel-${g.type}" aria-labelledby="tab-${g.type}"${i === 0 ? "" : " hidden"}>
+          (g, i) => `<div class="apps tab-panel${i === 0 ? " shown" : ""}" role="tabpanel" id="panel-${g.type}" aria-labelledby="tab-${g.type}"${i === 0 ? "" : " hidden"}>
             ${S.apps.filter((a) => a.type === g.type).map(appCard).join("")}
           </div>`
         )
-        .join("")}`;
+        .join("")}
+      </div>`;
     const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+    const stage = document.querySelector(".tab-stage");
+    let busy = null;
     const select = (t, focus) => {
+      if (t.getAttribute("aria-selected") === "true") { if (focus) t.focus(); return; }
+      const next = document.getElementById(t.getAttribute("aria-controls"));
+      const prev = stage.querySelector(".tab-panel:not([hidden])");
       tabs.forEach((x) => {
         const on = x === t;
         x.setAttribute("aria-selected", on);
         x.tabIndex = on ? 0 : -1;
-        const panel = document.getElementById(x.getAttribute("aria-controls"));
-        panel.hidden = !on;
-        if (on) panel.querySelectorAll(".reveal").forEach((r) => r.classList.add("in"));
       });
       if (focus) t.focus();
+      next.querySelectorAll(".reveal").forEach((r) => r.classList.add("in"));
+      if (reduce) { prev.hidden = true; prev.classList.remove("shown"); next.hidden = false; next.classList.add("shown"); return; }
+
+      // Glide the height from the old panel to the new one while the cards crossfade,
+      // so the content below moves smoothly instead of jumping.
+      clearTimeout(busy);
+      const from = stage.offsetHeight;
+      stage.style.height = from + "px";
+      stage.classList.add("moving");
+      prev.classList.remove("shown");
+      busy = setTimeout(() => {
+        prev.hidden = true;
+        next.hidden = false;
+        const to = next.offsetHeight;
+        stage.style.height = from + "px";
+        void stage.offsetHeight; // start the height animation from the old size
+        stage.style.height = to + "px";
+        requestAnimationFrame(() => next.classList.add("shown"));
+        busy = setTimeout(() => { stage.style.height = ""; stage.classList.remove("moving"); }, 420);
+      }, 160);
     };
     tabs.forEach((t, i) => {
       t.addEventListener("click", () => select(t));

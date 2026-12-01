@@ -149,6 +149,11 @@ h2 {
 }
 .tabs [role="tab"][aria-selected="true"] span { color: var(--blue); }
 .tab-panel[hidden] { display: none; }
+.tab-stage { position: relative; transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.tab-stage.moving { overflow: hidden; overflow: clip; overflow-clip-margin: 24px; }
+.tab-panel { opacity: 0; transform: translateY(8px); transition: opacity 0.28s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+.tab-panel.shown { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .tab-stage, .tab-panel { transition: none; } }
 .tabs em { font-style: normal; }
 .tabs .t-short { display: none; }
 .app-text .app-stats { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--faint); white-space: nowrap; }

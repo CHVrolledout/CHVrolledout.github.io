@@ -43,7 +43,7 @@ window.SITE = {
       name: "Dial Deck",
       type: "android",
       stats: "https://onesectolive.com/dialdeck/play.json", // updated daily from Google Play
-      hook: "Reach anyone, without opening an app.",
+      hook: "Reach anyone without opening the Phone app.",
       features: ["Home-screen widget", "Call-back reminders", "21 widget themes", "No internet, fully private"],
       platform: "See the app",
       url: "https://onesectolive.com/dialdeck/", // the app's own page explains it, then links to Google Play
