@@ -16,8 +16,7 @@
   ph.loading = "lazy";
 
   /* Apps */
-  $("#app-list").innerHTML = S.apps
-    .map((a) => {
+  const appCard = (a) => {
       const live = !!a.url;
       const tag = live ? "a" : "div";
       // pages on this site open in the same tab; other sites open in a new one
@@ -32,12 +31,43 @@
           <strong>${esc(a.name)}${a.status ? ` <em class="app-status">${esc(a.status)}</em>` : ""}</strong>
           ${a.hook ? `<span class="app-hook">${esc(a.hook)}</span>` : ""}
           ${a.text ? `<span>${esc(a.text)}</span>` : ""}
+          ${a.stats ? `<span class="app-stats" data-stats="${esc(a.stats)}" hidden></span>` : ""}
           ${a.features?.length ? `<span class="feats">${a.features.map((f) => `<span class="feat">${esc(f)}</span>`).join("")}</span>` : ""}
         </span>
         <span class="app-get">${live ? `${esc(a.platform)} <span aria-hidden="true">${own ? "→" : "↗"}</span>` : "Coming soon"}</span>
       </${tag}>`;
+  };
+  const groups = S.appGroups || [{ type: undefined, title: "" }];
+  $("#app-list").innerHTML = groups
+    .map((g) => {
+      const list = S.apps.filter((a) => (g.type ? a.type === g.type : true));
+      if (!list.length) return "";
+      return `
+      <div class="app-group">
+        ${g.title ? `<h3 class="group-title reveal">${esc(g.title)} <span>${list.length}</span></h3>` : ""}
+        <div class="apps">${list.map(appCard).join("")}</div>
+      </div>`;
     })
     .join("");
+
+  // Downloads + release date, read from each app's play.json (kept fresh from Google Play)
+  document.querySelectorAll(".app-stats[data-stats]").forEach(async (el) => {
+    try {
+      const r = await fetch(el.dataset.stats, { cache: "no-cache" });
+      if (!r.ok) return;
+      const d = await r.json();
+      const parts = [];
+      if (d.downloads) parts.push(`<b>${esc(d.downloads)}</b> downloads`);
+      if (d.released) {
+        const y = new Date(d.released);
+        const since = isNaN(y) ? d.released : y.toLocaleString("en", { month: "short", year: "numeric" });
+        parts.push(`Since ${esc(since)}`);
+      }
+      if (!parts.length) return;
+      el.innerHTML = parts.join('<span aria-hidden="true"> · </span>');
+      el.hidden = false;
+    } catch (_) { /* no stats yet: keep the line hidden */ }
+  });
 
   /* Videos — play right here */
   $("#videos-intro").textContent = S.videosIntro;

@@ -23,6 +23,15 @@ window.SITE = {
   // All your apps on Google Play
   playStore: "https://play.google.com/store/apps/developer?id=onesectolive",
 
+  // The homepage shows apps in these groups, in this order. Each app's `type` picks its group.
+  appGroups: [
+    { type: "android",   title: "Android apps" },
+    { type: "web",       title: "Web apps" },
+    { type: "extension", title: "Browser extensions" },
+  ],
+
+  // type: "android" | "web" | "extension"
+  // stats: optional URL of a play.json ({downloads, released, updated}) kept fresh from Google Play
   // icon: an emoji or a path like "assets/my-app.png"
   // url: the app's own page on onesectolive.com (it explains the app, then links to Google Play).
   //      Leave as "" to show the app as "Coming soon".
@@ -32,6 +41,8 @@ window.SITE = {
   apps: [
     {
       name: "Dial Deck",
+      type: "android",
+      stats: "https://onesectolive.com/dialdeck/play.json", // updated daily from Google Play
       hook: "Call, WhatsApp or text anyone, without opening an app.",
       features: ["Home-screen widget", "Call-back reminders", "21 widget themes", "No internet, fully private"],
       platform: "See the app",
@@ -40,6 +51,7 @@ window.SITE = {
     },
     {
       name: "Link Notes",
+      type: "android",
       hook: "Never forget why you saved a reel.",
       features: ["Speak in Telugu, Hindi & more", "Search inside voice notes", "Works with any app", "No account"],
       status: "In testing",
@@ -49,6 +61,7 @@ window.SITE = {
     },
     {
       name: "Pocket Files",
+      type: "android",
       hook: "Find any file in seconds.",
       features: ["Spots files over 100 MB", "30-day undo on delete", "Built-in photo viewer", "No ads, no internet"],
       status: "In testing",
@@ -58,12 +71,22 @@ window.SITE = {
     },
     {
       name: "Teleprompter Control",
+      type: "web",
       hook: "Record alone. Never touch your script.",
       features: ["Phone controls the iPad", "Live preview", "Nothing to install"],
       platform: "Open on web",
       url: "https://teleprompter.onesectolive.com/",
       icon: "📜",
       color: "#dbe7ff",
+    },
+    {
+      name: "Link Notes for Chrome",
+      type: "extension",
+      hook: "Save any web page with a note of why.",
+      features: ["Syncs with the phone app", "Voice notes", "Alt+Shift+S to save", "No account"],
+      platform: "Add to Chrome",
+      url: "https://chromewebstore.google.com/detail/link-notes/gnkngbhdambgmppdcblfplngonnanmlf",
+      icon: "assets/linknotes-chrome.png",
     },
   ],
 
